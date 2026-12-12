@@ -1,0 +1,8 @@
+﻿enfoque,escenario,auc_roc,accuracy,precision_ppv,sensibilidad_recall,especificidad,f1_score,brier_score
+Índice Determinístico (S_riesgo >= 4.3),Regla lineal fija (t0 + D1206 + EESS + edad),0.7593,0.6854,0.5128,0.6451,0.7049,0.5714,
+ML Supervisado (LogisticRegression),Escenario A: Solo basal t0,0.7191,0.6587,0.456,0.2605,0.8504,0.3316,0.1921
+ML Supervisado (RandomForest),Escenario A: Solo basal t0,0.8025,0.7333,0.5958,0.5579,0.8178,0.5763,0.1641
+ML Supervisado (GradientBoosting),Escenario A: Solo basal t0,0.8072,0.74,0.5962,0.6195,0.798,0.6076,0.1626
+ML Supervisado (LogisticRegression),Escenario B: Basal t0 + Preventivo,0.8364,0.7742,0.6363,0.7128,0.8038,0.6724,0.1521
+ML Supervisado (RandomForest),Escenario B: Basal t0 + Preventivo,0.8741,0.7959,0.6913,0.6721,0.8555,0.6816,0.1333
+ML Supervisado (GradientBoosting),Escenario B: Basal t0 + Preventivo,0.8754,0.7991,0.6882,0.6981,0.8477,0.6931,0.132

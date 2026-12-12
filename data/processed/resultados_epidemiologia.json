@@ -1,0 +1,315 @@
+{
+  "descriptive": {
+    "simulated_data_warning": "Indicadores calculados sobre base sintética calibrada (N = 45,000 SIS).",
+    "population_evaluated": 45000,
+    "prevalence_cie10_k02_pct": 70.8333,
+    "prevalence_ceod_t1_gt_0_pct": 70.8333,
+    "ceod_t0_stats": {
+      "n": 45000,
+      "mean": 3.921,
+      "sd": 3.7084,
+      "median": 4.0,
+      "q25": 0.0,
+      "q75": 6.0,
+      "iqr": 6.0,
+      "min": 0,
+      "max": 18
+    },
+    "ceod_t1_stats": {
+      "n": 45000,
+      "mean": 4.3086,
+      "sd": 3.8214,
+      "median": 4.0,
+      "q25": 0.0,
+      "q75": 7.0,
+      "iqr": 7.0,
+      "min": 0,
+      "max": 18
+    },
+    "delta_ceod_t1_minus_t0_stats": {
+      "n": 45000,
+      "mean": 0.3876,
+      "sd": 0.6022,
+      "median": 0.0,
+      "q25": 0.0,
+      "q75": 1.0,
+      "iqr": 1.0,
+      "min": 0,
+      "max": 2
+    }
+  },
+  "oe1_fluoride": {
+    "groups": {
+      "0_dosis": {
+        "n": 16200,
+        "pct_cohort": 36.0,
+        "prevalence_k02_pct": 90.19,
+        "ceod_t0": {
+          "n": 16200,
+          "mean": 4.4285,
+          "sd": 3.3677,
+          "median": 4.0,
+          "q25": 2.0,
+          "q75": 6.0,
+          "iqr": 4.0,
+          "min": 0,
+          "max": 18
+        },
+        "ceod_t1": {
+          "n": 16200,
+          "mean": 5.2382,
+          "sd": 3.4324,
+          "median": 5.0,
+          "q25": 3.0,
+          "q75": 7.0,
+          "iqr": 4.0,
+          "min": 0,
+          "max": 18
+        }
+      },
+      "1_dosis": {
+        "n": 15300,
+        "pct_cohort": 34.0,
+        "prevalence_k02_pct": 70.16,
+        "ceod_t0": {
+          "n": 15300,
+          "mean": 3.9193,
+          "sd": 3.6994,
+          "median": 4.0,
+          "q25": 0.0,
+          "q75": 6.0,
+          "iqr": 6.0,
+          "min": 0,
+          "max": 18
+        },
+        "ceod_t1": {
+          "n": 15300,
+          "mean": 4.202,
+          "sd": 3.8108,
+          "median": 4.0,
+          "q25": 0.0,
+          "q75": 7.0,
+          "iqr": 7.0,
+          "min": 0,
+          "max": 18
+        }
+      },
+      "2_o_mas_dosis": {
+        "n": 13500,
+        "pct_cohort": 30.0,
+        "prevalence_k02_pct": 48.37,
+        "ceod_t0": {
+          "n": 13500,
+          "mean": 3.3139,
+          "sd": 4.0055,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 6.0,
+          "iqr": 6.0,
+          "min": 0,
+          "max": 18
+        },
+        "ceod_t1": {
+          "n": 13500,
+          "mean": 3.3139,
+          "sd": 4.0055,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 6.0,
+          "iqr": 6.0,
+          "min": 0,
+          "max": 18
+        }
+      }
+    },
+    "absolute_mean_differences_ceod_t1": {
+      "1_dosis_vs_0_dosis": -1.0362,
+      "2_mas_dosis_vs_0_dosis": -1.9243,
+      "doc_reference_values": {
+        "1_vs_0": -1.04,
+        "2_mas_vs_0": -1.95
+      }
+    },
+    "crude_ratio_of_means": {
+      "1_dosis_vs_0_dosis": {
+        "rm": 0.8022,
+        "relative_reduction_pct": 19.78
+      },
+      "2_mas_dosis_vs_0_dosis": {
+        "rm": 0.6326,
+        "relative_reduction_pct": 36.74
+      }
+    }
+  },
+  "oe2_institutional_gap": {
+    "by_catalog_reference_stratum": {
+      "eess_high_count": 53,
+      "eess_low_count": 54,
+      "prevalence_high_pct": 54.9,
+      "prevalence_low_pct": 85.22,
+      "gap_pp": -30.32
+    },
+    "by_dynamic_eess_semaphore": {
+      "eess_green_count": 52,
+      "eess_red_count": 55,
+      "prevalence_green_pct": 54.93,
+      "prevalence_red_pct": 84.79,
+      "gap_pp": -29.86
+    },
+    "doc_reference_values": {
+      "eess_high_count": 53,
+      "eess_low_count": 54,
+      "prevalence_high_pct": 53.1,
+      "prevalence_low_pct": 78.2,
+      "gap_pp": -25.1
+    }
+  },
+  "oe3_longitudinal_sis": {
+    "cohort_composition": "100% SIS homogéneo (serie longitudinal simulada 2022–2026)",
+    "annual_series": [
+      {
+        "anio": 2022,
+        "n_registros": 8200,
+        "cobertura_d1206_ge1_pct": 26.12,
+        "cobertura_d1206_ge2_pct": 1.45,
+        "avance_ficha10_pct": 1.45,
+        "prevalencia_k02_pct": 84.15,
+        "ceod_t1_medio": 4.9339,
+        "ceod_t1_mediana": 5.0,
+        "riesgo_alto_pct": 55.35
+      },
+      {
+        "anio": 2023,
+        "n_registros": 8650,
+        "cobertura_d1206_ge1_pct": 44.53,
+        "cobertura_d1206_ge2_pct": 9.56,
+        "avance_ficha10_pct": 9.56,
+        "prevalencia_k02_pct": 79.04,
+        "ceod_t1_medio": 4.6931,
+        "ceod_t1_mediana": 4.0,
+        "riesgo_alto_pct": 49.93
+      },
+      {
+        "anio": 2024,
+        "n_registros": 9100,
+        "cobertura_d1206_ge1_pct": 62.88,
+        "cobertura_d1206_ge2_pct": 26.54,
+        "avance_ficha10_pct": 26.54,
+        "prevalencia_k02_pct": 72.04,
+        "ceod_t1_medio": 4.373,
+        "ceod_t1_mediana": 4.0,
+        "riesgo_alto_pct": 43.03
+      },
+      {
+        "anio": 2025,
+        "n_registros": 9450,
+        "cobertura_d1206_ge1_pct": 83.17,
+        "cobertura_d1206_ge2_pct": 44.25,
+        "avance_ficha10_pct": 44.25,
+        "prevalencia_k02_pct": 64.35,
+        "ceod_t1_medio": 4.0224,
+        "ceod_t1_mediana": 4.0,
+        "riesgo_alto_pct": 33.35
+      },
+      {
+        "anio": 2026,
+        "n_registros": 9600,
+        "cobertura_d1206_ge1_pct": 96.08,
+        "cobertura_d1206_ge2_pct": 62.05,
+        "avance_ficha10_pct": 62.05,
+        "prevalencia_k02_pct": 57.3,
+        "ceod_t1_medio": 3.6489,
+        "ceod_t1_mediana": 4.0,
+        "riesgo_alto_pct": 25.7
+      }
+    ],
+    "net_variation_2026_minus_2022": {
+      "cobertura_ge1_dosis_pp": 69.96,
+      "cobertura_ge2_dosis_pp": 60.6,
+      "prevalencia_k02_pp": -26.85,
+      "ceod_t1_medio_dientes": -1.285
+    },
+    "doc_reference_values": {
+      "cobertura_2022_to_2026": "32.4% a 74.8% (+42.4 pp)",
+      "prevalencia_2022_to_2026": "82.1% a 55.4% (-26.7 pp)",
+      "ceod_2022_to_2026": "4.85 a 2.64 (-2.21 dientes)"
+    }
+  },
+  "exploratory_models": {
+    "disclaimer": "Asociación estadística estimada en datos sintéticos calibrados; no constituye evidencia clínica causal.",
+    "negative_binomial_clustered_eess": {
+      "1_dosis_vs_0": {
+        "beta": -0.2857,
+        "ratio_of_means_rm": 0.7515,
+        "ci_95_low": 0.74,
+        "ci_95_high": 0.7632,
+        "relative_reduction_pct": 24.85
+      },
+      "2_mas_dosis_vs_0": {
+        "beta": -0.586,
+        "ratio_of_means_rm": 0.5565,
+        "ci_95_low": 0.542,
+        "ci_95_high": 0.5715,
+        "relative_reduction_pct": 44.35
+      }
+    },
+    "propensity_score_matching_2_vs_0": {
+      "matched_pairs_n": 13500,
+      "treated_ceod_t1_mean": 3.3139,
+      "matched_control_ceod_t1_mean": 5.432,
+      "att_mean_difference": -2.1181,
+      "att_ratio_of_means": 0.6101,
+      "att_relative_reduction_pct": 38.99
+    },
+    "doc_declared_synthetic_reference": {
+      "rm_2_vs_0": 0.63,
+      "relative_reduction_pct": 37.1
+    }
+  },
+  "risk_scoring_validation": {
+    "theoretical_domain": {
+      "min": -1.1,
+      "max": 14.5,
+      "amplitude": 15.6,
+      "component_shares_pct": {
+        "ceod_t0": 70.51,
+        "fluor_d1206": 17.31,
+        "estrato_eess": 7.69,
+        "edad_meses": 4.49
+      }
+    },
+    "empirical_summary": {
+      "min": -1.1,
+      "max": 13.3636,
+      "mean": 3.5423,
+      "std": 2.7313,
+      "median": 3.5955
+    },
+    "category_counts": {
+      "Alto": 18393,
+      "Bajo": 13481,
+      "Medio": 13126
+    },
+    "category_percentages": {
+      "Alto": 40.87,
+      "Bajo": 29.96,
+      "Medio": 29.17
+    },
+    "algorithmic_concordance_pct": 100.0,
+    "note": "Índice determinístico de estratificación; no confundir con predicción clínica estocástica."
+  },
+  "alerts_summary": {
+    "counts": {
+      "SIN APLICACION: Captacion urgente": 16200,
+      "ALERTA: 2da dosis pendiente": 15300,
+      "COMPLETO (2 dosis)": 13500
+    },
+    "percentages": {
+      "SIN APLICACION: Captacion urgente": 36.0,
+      "ALERTA: 2da dosis pendiente": 34.0,
+      "COMPLETO (2 dosis)": 30.0
+    },
+    "has_exact_application_dates": false,
+    "clinical_note": "Las alertas operativas miden oportunidad de recaptación nominal (ventana 1–6 meses sujeta a validación de la odontóloga responsable) y son independientes del cierre anual Ficha 10."
+  }
+}
