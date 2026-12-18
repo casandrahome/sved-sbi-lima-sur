@@ -9,13 +9,13 @@ from sklearn.neighbors import NearestNeighbors
 
 def fit_exploratory_protective_models(df: pd.DataFrame, random_seed: int = 2026) -> Dict[str, Any]:
     """
-    Estima de forma exploratoria sobre los datos sintéticos:
+    Estima de forma exploratoria sobre los datos simulados:
       1. Modelo lineal generalizado Binomial Negativo con errores estándar robustos
          agrupados por establecimiento (cluster = id_eess) para Razón de Medias (RM = exp(beta)).
       2. Emparejamiento por puntaje de propensión (PSM 1:1 vecino más cercano sin reemplazo)
          comparando esquema completo (>=2 dosis) frente a 0 dosis.
 
-    Nota científica: Los resultados corresponden a asociaciones estadísticas en datos sintéticos
+    Nota científica: Los resultados corresponden a asociaciones estadísticas en datos simulados
     y NO deben presentarse como efectos causales clínicamente demostrados.
     """
     work = df.copy()
@@ -66,7 +66,7 @@ def fit_exploratory_protective_models(df: pd.DataFrame, random_seed: int = 2026)
     att_rm = mean_treated / mean_control
 
     return {
-        "disclaimer": "Asociación estadística estimada en datos sintéticos calibrados; no constituye evidencia clínica causal.",
+        "disclaimer": "Asociación estadística estimada en datos simulados calibrados; no constituye evidencia clínica causal.",
         "negative_binomial_clustered_eess": nb_results,
         "propensity_score_matching_2_vs_0": {
             "matched_pairs_n": int(len(treated)),

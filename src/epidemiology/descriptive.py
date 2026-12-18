@@ -33,7 +33,7 @@ def compute_descriptive_epidemiology(df: pd.DataFrame) -> Dict[str, Any]:
     delta_ceod = df["ceod_t1"] - df["ceod_t0"]
 
     return {
-        "simulated_data_warning": "Indicadores calculados sobre base sintética calibrada (N = 45,000 SIS).",
+        "simulated_data_warning": "Indicadores calculados sobre base simulada calibrada (N = 45,000 SIS).",
         "population_evaluated": int(n_total),
         "prevalence_cie10_k02_pct": round(prev_k02, 4),
         "prevalence_ceod_t1_gt_0_pct": round(prev_ceod_pos, 4),
