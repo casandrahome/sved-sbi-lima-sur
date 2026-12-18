@@ -131,7 +131,7 @@ def train_and_evaluate_progression_models(
 
     return {
         "scientific_disclaimer": (
-            "Modelo experimental entrenado sobre datos sintéticos calibrados (DIRIS Lima Sur). "
+            "Modelo experimental entrenado sobre datos simulados calibrados (DIRIS Lima Sur). "
             "Métricas elevadas en datos simulados NO demuestran validez clínica externa."
         ),
         "dataset_split_summary": bundle["target_summary"],
