@@ -13,7 +13,7 @@ def run_quality_and_formula_audit(
 ) -> Dict[str, Any]:
     """
     Ejecuta la auditoría integral de calidad de datos, dominios, duplicados longitudinales,
-    consistencia de catálogo y verificación cruzada de fórmulas activas de Excel.
+    consistencia de catálogo (llave primaria id_eess) y verificación cruzada de fórmulas activas de Excel.
     """
     settings = load_settings()
     contract = load_schema_contract()
@@ -39,7 +39,7 @@ def run_quality_and_formula_audit(
             "code": "DISC-01",
             "severity": "info",
             "description": (
-                "Cada fila posee un id_paciente_anon distinto (45,000 únicos en 45,000 filas). "
+                "Cada fila posee un id_paciente_anon distinto (45 000 únicos en 45 000 filas). "
                 "La longitudinalidad intra-sujeto reside en el par (ceod_t0, ceod_t1) dentro de cada registro anual."
             ),
         })
@@ -60,7 +60,6 @@ def run_quality_and_formula_audit(
             if v_max > 0:
                 domain_violations[f"{cname}>{col_spec['max']}"] = v_max
         if "allowed" in col_spec:
-            # Permitir minúsculas antes de normalización pero registrar discrepancia
             invalid_mask = ~series.isin(col_spec["allowed"])
             v_all = int(invalid_mask.sum())
             if v_all > 0:
@@ -71,19 +70,22 @@ def run_quality_and_formula_audit(
                     "description": f"Columna '{cname}' tiene {v_all} registros fuera de {col_spec['allowed']}: {series[invalid_mask].value_counts().to_dict()}",
                 })
 
-    # 4. Auditoría del catálogo de 107 EESS
+    # 4. Auditoría del catálogo de 107 EESS (llave primaria única id_eess)
+    dup_id_eess = int(df_cat.duplicated(subset=["ID EESS"]).sum())
     dup_renipress = df_cat[df_cat.duplicated(subset=["Código RENIPRESS"], keep=False)]
     if len(dup_renipress) > 0:
         issues.append({
             "code": "DISC-03",
             "severity": "warning",
+            "resolution": "Se adopta id_eess como llave primaria única; para EESS_017 se consigna en bitácora el código provisional desambiguado 6006-B (entero provisional 99017): «Código provisional asignado para desambiguación relacional de EESS_017 (P.S. Santa Teresa de Chorrillos) respecto a EESS_011 (P.S. Los Incas, RENIPRESS 6006), sujeto a actualización con el código IPRESS vigente de SUSALUD en el despliegue con datos reales».",
             "description": (
-                f"Código RENIPRESS duplicado en Catalogo_107_EESS: "
+                f"Código RENIPRESS 6006 compartido en Catalogo_107_EESS entre EESS_011 (P.S. Los Incas) y "
+                f"EESS_017 (P.S. Santa Teresa de Chorrillos): "
                 f"{dup_renipress[['ID EESS', 'Código RENIPRESS', 'Establecimiento de Salud']].to_dict(orient='records')}"
             ),
         })
 
-    # Verificar coherencia entre Estrato Referencia y Semáforo dinámico (>=50%)
+    # Diferencia entre Estrato Basal de Referencia (53/54) y Semáforo Operativo Simulado (52/55)
     cov2_by_eess = df_base.groupby("id_eess")["dosis_fluor_barniz_D1206"].apply(lambda s: float((s >= 2).mean()))
     cat_check = df_cat.copy()
     cat_check["cov2_calc"] = cat_check["ID EESS"].map(cov2_by_eess)
@@ -95,13 +97,14 @@ def run_quality_and_formula_audit(
         issues.append({
             "code": "DISC-04",
             "severity": "warning",
+            "resolution": "Se mantiene intacto estrato_cobertura_eess en los 45 000 registros para preservar el modelo ML y se diferencia en el tablero entre Estrato Basal (53 Alta / 54 Baja) y Semáforo Operativo Simulado (52 Verde / 55 Rojo; EESS_075 = 48.28% en rojo).",
             "description": (
-                f"{len(mismatched_eess)} EESS difiere entre Estrato Referencia (53/54) y Semáforo calculado (52/55): "
+                f"{len(mismatched_eess)} EESS difiere entre Estrato Basal (53/54) y Semáforo Operativo Simulado (52/55): "
                 f"{mismatched_eess[['ID EESS', 'Establecimiento de Salud', 'Estrato Referencia', 'cov2_calc']].to_dict(orient='records')}"
             ),
         })
 
-    # 5. Colinealidades normativas/clínicas en base sintética
+    # 5. Colinealidades normativas/clínicas en base simulada
     k02_eq_ceod = bool(((df_base["cie10_caries_K02"] == 1) == (df_base["ceod_t1"] > 0)).all())
     f10_eq_dosis2 = bool(((df_base["cumplimiento_ficha10"] == "CUMPLE") == (df_base["dosis_fluor_barniz_D1206"] >= 2)).all())
     g2_no_sealant = int(((df_base["edad_meses"] >= 24) & (df_base["cumplimiento_ficha10"] == "CUMPLE") & (df_base["sellantes_D1351"] == 0)).sum())
@@ -110,14 +113,15 @@ def run_quality_and_formula_audit(
         issues.append({
             "code": "DISC-05",
             "severity": "info",
-            "description": "En la base sintética actual, cie10_caries_K02 == 1 coincide 100% con ceod_t1 > 0. En el código analítico se mantienen como indicadores separados.",
+            "description": "En la base simulada actual, cie10_caries_K02 == 1 coincide 100% con ceod_t1 > 0. En el código analítico se mantienen como indicadores separados.",
         })
     if f10_eq_dosis2:
         issues.append({
             "code": "DISC-06",
             "severity": "warning",
+            "resolution": "Se reportan en paralelo ambos indicadores: regla base de 4 procedimientos universales como principal y desagregado con sellantes D1351 >= 1 en Grupo 02.",
             "description": (
-                f"En la base sintética, cumplimiento_ficha10 == 'CUMPLE' coincide 100% con dosis_fluor_barniz_D1206 >= 2 "
+                f"En la base simulada, cumplimiento_ficha10 == 'CUMPLE' coincide 100% con dosis_fluor_barniz_D1206 >= 2 "
                 f"({g2_no_sealant} niños del Grupo 02 figuran como CUMPLE con sellantes_D1351 = 0)."
             ),
         })
@@ -157,6 +161,7 @@ def run_quality_and_formula_audit(
         "schema_exact_match": schema_exact,
         "columns_with_nulls": cols_with_nulls,
         "duplicate_id_registro": dup_registro,
+        "duplicate_id_eess_catalog": dup_id_eess,
         "duplicate_paciente_anio": dup_paciente_anio,
         "unique_patients": unique_patients,
         "domain_violations": domain_violations,
