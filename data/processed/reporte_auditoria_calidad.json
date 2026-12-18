@@ -1,0 +1,66 @@
+{
+  "row_count": 45000,
+  "column_count": 29,
+  "schema_exact_match": true,
+  "columns_with_nulls": {},
+  "duplicate_id_registro": 0,
+  "duplicate_id_eess_catalog": 0,
+  "duplicate_paciente_anio": 0,
+  "unique_patients": 45000,
+  "domain_violations": {
+    "categoria_eess_not_in_['I-2', 'I-3', 'I-4']": 445
+  },
+  "excel_formula_verification": {
+    "excel_cached_kpis": {
+      "total_registros": 45000,
+      "total_eess": 107,
+      "cumplimiento_ficha10": 0.3,
+      "prevalencia_k02": 0.7083333333333334,
+      "ceod_t1_promedio": 4.308622222222223
+    },
+    "python_recalculated_kpis": {
+      "total_registros": 45000,
+      "total_eess": 107,
+      "cumplimiento_ficha10": 0.3,
+      "prevalencia_k02": 0.7083333333333334,
+      "ceod_t1_promedio": 4.308622222222223
+    },
+    "max_absolute_difference": 0.0,
+    "verified_exact": true
+  },
+  "discrepancies_logged": [
+    {
+      "code": "DISC-01",
+      "severity": "info",
+      "description": "Cada fila posee un id_paciente_anon distinto (45 000 únicos en 45 000 filas). La longitudinalidad intra-sujeto reside en el par (ceod_t0, ceod_t1) dentro de cada registro anual."
+    },
+    {
+      "code": "DISC-02",
+      "severity": "warning",
+      "description": "Columna 'categoria_eess' tiene 445 registros fuera de ['I-2', 'I-3', 'I-4']: {'i-3': 445}"
+    },
+    {
+      "code": "DISC-03",
+      "severity": "warning",
+      "resolution": "Se adopta id_eess como llave primaria única; para EESS_017 se consigna en bitácora el código provisional desambiguado 6006-B (entero provisional 99017): «Código provisional asignado para desambiguación relacional de EESS_017 (P.S. Santa Teresa de Chorrillos) respecto a EESS_011 (P.S. Los Incas, RENIPRESS 6006), sujeto a actualización con el código IPRESS vigente de SUSALUD en el despliegue con datos reales».",
+      "description": "Código RENIPRESS 6006 compartido en Catalogo_107_EESS entre EESS_011 (P.S. Los Incas) y EESS_017 (P.S. Santa Teresa de Chorrillos): [{'ID EESS': 'EESS_011', 'Código RENIPRESS': 6006, 'Establecimiento de Salud': 'PUESTO DE SALUD LOS INCAS'}, {'ID EESS': 'EESS_017', 'Código RENIPRESS': 6006, 'Establecimiento de Salud': 'PUESTO DE SALUD SANTA TERESA DE CHORRILLOS'}]"
+    },
+    {
+      "code": "DISC-04",
+      "severity": "warning",
+      "resolution": "Se mantiene intacto estrato_cobertura_eess en los 45 000 registros para preservar el modelo ML y se diferencia en el tablero entre Estrato Basal (53 Alta / 54 Baja) y Semáforo Operativo Simulado (52 Verde / 55 Rojo; EESS_075 = 48.28% en rojo).",
+      "description": "1 EESS difiere entre Estrato Basal (53/54) y Semáforo Operativo Simulado (52/55): [{'ID EESS': 'EESS_075', 'Establecimiento de Salud': 'CENTRO DE SALUD HEROES DEL CENEPA', 'Estrato Referencia': 'Alta (>=50%)', 'cov2_calc': 0.4827586206896552}]"
+    },
+    {
+      "code": "DISC-05",
+      "severity": "info",
+      "description": "En la base simulada actual, cie10_caries_K02 == 1 coincide 100% con ceod_t1 > 0. En el código analítico se mantienen como indicadores separados."
+    },
+    {
+      "code": "DISC-06",
+      "severity": "warning",
+      "resolution": "Se reportan en paralelo ambos indicadores: regla base de 4 procedimientos universales como principal y desagregado con sellantes D1351 >= 1 en Grupo 02.",
+      "description": "En la base simulada, cumplimiento_ficha10 == 'CUMPLE' coincide 100% con dosis_fluor_barniz_D1206 >= 2 (2505 niños del Grupo 02 figuran como CUMPLE con sellantes_D1351 = 0)."
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "scientific_disclaimer": "Modelo experimental entrenado sobre datos simulados calibrados (DIRIS Lima Sur). Métricas elevadas en datos simulados NO demuestran validez clínica externa.",
+  "dataset_split_summary": {
+    "total_records": 45000,
+    "progression_positive_n": 14625,
+    "progression_positive_pct": 32.5,
+    "train_n": 36000,
+    "test_n": 9000,
+    "patient_overlap_count": 0
+  },
+  "scenarios": {
+    "escenario_A_basal_t0": {
+      "description": "Predicción prospectiva usando exclusivamente variables disponibles al ingreso (t0).",
+      "features_used": [
+        "ceod_t0",
+        "edad_meses",
+        "sexo",
+        "ris",
+        "categoria_eess_norm",
+        "estrato_cobertura_eess"
+      ],
+      "models": {
+        "LogisticRegression": {
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 5166,
+            "fp": 909,
+            "fn": 2163,
+            "tp": 762
+          },
+          "accuracy": 0.6587,
+          "precision_ppv": 0.456,
+          "recall_sensitivity": 0.2605,
+          "specificity": 0.8504,
+          "npv": 0.7049,
+          "f1_score": 0.3316,
+          "auc_roc": 0.7191,
+          "pr_auc": 0.4635,
+          "brier_score": 0.1921,
+          "calibration_curve": {
+            "mean_predicted_prob": [
+              0.1428,
+              0.2241,
+              0.3997,
+              0.4544,
+              0.5345,
+              0.6264
+            ],
+            "fraction_of_positives": [
+              0.1492,
+              0.2053,
+              0.0,
+              0.4917,
+              0.4593,
+              0.4146
+            ]
+          },
+          "top_features": {
+            "estrato_cobertura_eess_Baja (<50%)": 1.6356,
+            "ceod_t0": 0.2132,
+            "sexo_M": -0.0634,
+            "ris_VILLA EL SALVADOR": -0.0503,
+            "ris_VILLA MARIA DEL TRIUNFO": -0.0457,
+            "ris_SAN JUAN DE MIRAFLORES": -0.0397,
+            "ris_LURIN Y BALNEARIOS": -0.0383,
+            "ris_PACHACAMAC": -0.0297
+          }
+        },
+        "RandomForest": {
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 4968,
+            "fp": 1107,
+            "fn": 1293,
+            "tp": 1632
+          },
+          "accuracy": 0.7333,
+          "precision_ppv": 0.5958,
+          "recall_sensitivity": 0.5579,
+          "specificity": 0.8178,
+          "npv": 0.7935,
+          "f1_score": 0.5763,
+          "auc_roc": 0.8025,
+          "pr_auc": 0.6118,
+          "brier_score": 0.1641,
+          "calibration_curve": {
+            "mean_predicted_prob": [
+              0.0247,
+              0.1697,
+              0.2288,
+              0.3982,
+              0.4806,
+              0.5192,
+              0.6447,
+              0.7148
+            ],
+            "fraction_of_positives": [
+              0.0148,
+              0.1657,
+              0.2034,
+              0.0,
+              0.4821,
+              0.5241,
+              0.7022,
+              0.6279
+            ]
+          },
+          "top_features": {
+            "ceod_t0": 0.6035,
+            "estrato_cobertura_eess_Baja (<50%)": 0.3455,
+            "edad_meses": 0.0232,
+            "ris_PACHACAMAC": 0.0051,
+            "categoria_eess_norm_I-3": 0.0049,
+            "categoria_eess_norm_I-4": 0.0043,
+            "sexo_M": 0.0035,
+            "ris_VILLA EL SALVADOR": 0.0035
+          }
+        },
+        "GradientBoosting": {
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 4848,
+            "fp": 1227,
+            "fn": 1113,
+            "tp": 1812
+          },
+          "accuracy": 0.74,
+          "precision_ppv": 0.5962,
+          "recall_sensitivity": 0.6195,
+          "specificity": 0.798,
+          "npv": 0.8133,
+          "f1_score": 0.6076,
+          "auc_roc": 0.8072,
+          "pr_auc": 0.6257,
+          "brier_score": 0.1626,
+          "calibration_curve": {
+            "mean_predicted_prob": [
+              0.0171,
+              0.1651,
+              0.2272,
+              0.3652,
+              0.4613,
+              0.5305,
+              0.6518,
+              0.754,
+              0.8161
+            ],
+            "fraction_of_positives": [
+              0.0146,
+              0.1794,
+              0.2176,
+              0.3559,
+              0.4595,
+              0.5193,
+              0.6785,
+              0.7268,
+              0.7876
+            ]
+          },
+          "top_features": {
+            "ceod_t0": 0.7257,
+            "estrato_cobertura_eess_Baja (<50%)": 0.2558,
+            "edad_meses": 0.0099,
+            "sexo_M": 0.0024,
+            "categoria_eess_norm_I-4": 0.0017,
+            "ris_LURIN Y BALNEARIOS": 0.0014,
+            "ris_PACHACAMAC": 0.0009,
+            "categoria_eess_norm_I-3": 0.0009
+          }
+        }
+      }
+    },
+    "escenario_B_basal_mas_preventivo": {
+      "description": "Predicción con variables basales (t0) + dosis de flúor barniz D1206 y paquete preventivo (sin ceod_t1 ni K02).",
+      "features_used": [
+        "ceod_t0",
+        "edad_meses",
+        "dosis_fluor_barniz_D1206",
+        "higiene_oral_D1330",
+        "asesoria_nut_D1310",
+        "profilaxis_D1110",
+        "sellantes_D1351",
+        "sexo",
+        "ris",
+        "categoria_eess_norm",
+        "estrato_cobertura_eess"
+      ],
+      "models": {
+        "LogisticRegression": {
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 4883,
+            "fp": 1192,
+            "fn": 840,
+            "tp": 2085
+          },
+          "accuracy": 0.7742,
+          "precision_ppv": 0.6363,
+          "recall_sensitivity": 0.7128,
+          "specificity": 0.8038,
+          "npv": 0.8532,
+          "f1_score": 0.6724,
+          "auc_roc": 0.8364,
+          "pr_auc": 0.6062,
+          "brier_score": 0.1521,
+          "calibration_curve": {
+            "mean_predicted_prob": [
+              0.0343,
+              0.1648,
+              0.2415,
+              0.3316,
+              0.4547,
+              0.5596,
+              0.6542,
+              0.7317,
+              0.8141
+            ],
+            "fraction_of_positives": [
+              0.0,
+              0.1961,
+              0.3247,
+              0.3266,
+              0.3191,
+              0.4986,
+              0.6723,
+              0.6199,
+              0.3548
+            ]
+          },
+          "top_features": {
+            "dosis_fluor_barniz_D1206": -1.5356,
+            "estrato_cobertura_eess_Baja (<50%)": 0.3758,
+            "ceod_t0": 0.236,
+            "sellantes_D1351": -0.1703,
+            "sexo_M": -0.0602,
+            "higiene_oral_D1330": 0.0584,
+            "categoria_eess_norm_I-4": -0.0464,
+            "edad_meses": 0.0455
+          }
+        },
+        "RandomForest": {
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 5197,
+            "fp": 878,
+            "fn": 959,
+            "tp": 1966
+          },
+          "accuracy": 0.7959,
+          "precision_ppv": 0.6913,
+          "recall_sensitivity": 0.6721,
+          "specificity": 0.8555,
+          "npv": 0.8442,
+          "f1_score": 0.6816,
+          "auc_roc": 0.8741,
+          "pr_auc": 0.7137,
+          "brier_score": 0.1333,
+          "calibration_curve": {
+            "mean_predicted_prob": [
+              0.0179,
+              0.1328,
+              0.2328,
+              0.3629,
+              0.4222,
+              0.5949,
+              0.6619,
+              0.7342
+            ],
+            "fraction_of_positives": [
+              0.0072,
+              0.0526,
+              0.1545,
+              0.3565,
+              0.4659,
+              0.2,
+              0.6513,
+              0.7924
+            ]
+          },
+          "top_features": {
+            "dosis_fluor_barniz_D1206": 0.3005,
+            "ceod_t0": 0.2167,
+            "profilaxis_D1110": 0.1717,
+            "asesoria_nut_D1310": 0.1278,
+            "higiene_oral_D1330": 0.1095,
+            "estrato_cobertura_eess_Baja (<50%)": 0.037,
+            "sellantes_D1351": 0.0181,
+            "edad_meses": 0.0097
+          }
+        },
+        "GradientBoosting": {
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 5150,
+            "fp": 925,
+            "fn": 883,
+            "tp": 2042
+          },
+          "accuracy": 0.7991,
+          "precision_ppv": 0.6882,
+          "recall_sensitivity": 0.6981,
+          "specificity": 0.8477,
+          "npv": 0.8536,
+          "f1_score": 0.6931,
+          "auc_roc": 0.8754,
+          "pr_auc": 0.7158,
+          "brier_score": 0.132,
+          "calibration_curve": {
+            "mean_predicted_prob": [
+              0.0109,
+              0.1219,
+              0.2842,
+              0.3493,
+              0.4434,
+              0.5677,
+              0.6575,
+              0.7475,
+              0.849
+            ],
+            "fraction_of_positives": [
+              0.009,
+              0.0917,
+              0.3725,
+              0.3473,
+              0.4213,
+              0.6103,
+              0.6471,
+              0.748,
+              0.8511
+            ]
+          },
+          "top_features": {
+            "dosis_fluor_barniz_D1206": 0.7546,
+            "ceod_t0": 0.2269,
+            "estrato_cobertura_eess_Baja (<50%)": 0.0063,
+            "edad_meses": 0.0057,
+            "higiene_oral_D1330": 0.0014,
+            "profilaxis_D1110": 0.0013,
+            "sexo_M": 0.0008,
+            "asesoria_nut_D1310": 0.0007
+          }
+        }
+      }
+    }
+  }
+}
