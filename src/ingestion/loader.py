@@ -37,8 +37,8 @@ def load_raw_workbook(excel_path: str | Path | None = None) -> Tuple[pd.DataFram
 def build_enriched_v3_dataset(df_base: pd.DataFrame) -> pd.DataFrame:
     """
     Construye el DataFrame analítico enriquecido (v3) conservando intactas las 29 columnas
-    originales y agregando variables derivadas documentadas:
-      - tipo_seguro: 'SIS' (cohorte sintética homogénea 2022-2026)
+    originales (incluida estrato_cobertura_eess) y agregando variables derivadas documentadas:
+      - tipo_seguro: 'SIS' (cohorte simulada homogénea 2022-2026)
       - categoria_eess_norm: normalización de mayúsculas ('i-3' -> 'I-3')
       - delta_ceod: ceod_t1 - ceod_t0
       - progresion_caries: indicador binario (delta_ceod > 0)
@@ -50,6 +50,18 @@ def build_enriched_v3_dataset(df_base: pd.DataFrame) -> pd.DataFrame:
     df["delta_ceod"] = df["ceod_t1"] - df["ceod_t0"]
     df["progresion_caries"] = (df["delta_ceod"] > 0).astype(int)
 
+    if "alerta_2da_dosis" not in df.columns and "dosis_fluor_barniz_D1206" in df.columns:
+        dosis = df["dosis_fluor_barniz_D1206"].astype(int)
+        df["alerta_2da_dosis"] = np.select(
+            [dosis == 0, dosis == 1, dosis >= 2],
+            [
+                "SIN APLICACION: Captacion urgente",
+                "ALERTA: 2da dosis pendiente",
+                "COMPLETO (2 dosis)",
+            ],
+            default="SIN APLICACION: Captacion urgente",
+        )
+
     risk_res = compute_cariogenic_risk(df)
     df["s_riesgo_puntaje"] = risk_res["s_riesgo"]
     df["s_riesgo_categoria"] = risk_res["categoria"]
@@ -57,7 +69,7 @@ def build_enriched_v3_dataset(df_base: pd.DataFrame) -> pd.DataFrame:
 
 
 def run_etl_pipeline(excel_path: str | Path | None = None) -> Dict[str, Any]:
-    """Ejecuta la ingesta, exporta el CSV plano fiel y guarda el Parquet v3 enriquecido."""
+    """Ejecuta la ingesta, exporta el CSV plano fiel y guarda la versión v3 enriquecida."""
     settings = load_settings()
     root = get_project_root()
 
